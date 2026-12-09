@@ -1,14 +1,15 @@
 $ErrorActionPreference = "Stop"
 
-Write-Host "Criando ambiente virtual (.venv)..." -ForegroundColor Cyan
-python -m venv .venv
+if (-Not (Test-Path ".venv")) {
+    Write-Host "Criando ambiente virtual (.venv)..." -ForegroundColor Cyan
+    python -m venv .venv
+} else {
+    Write-Host "Ambiente virtual (.venv) já existe. Pulando criação." -ForegroundColor Green
+}
 
-Write-Host "Ativando ambiente virtual..." -ForegroundColor Cyan
-.\.venv\Scripts\Activate.ps1
-
-Write-Host "Instalando dependências..." -ForegroundColor Cyan
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+Write-Host "Atualizando pip e instalando dependências..." -ForegroundColor Cyan
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 if (-Not (Test-Path ".env")) {
     Write-Host "Configurando .env a partir de .env.example..." -ForegroundColor Cyan
